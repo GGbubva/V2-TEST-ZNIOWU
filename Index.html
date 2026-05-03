@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SlayMC - Edycja 1</title>
+
+<style>
+:root{
+  --bg:#05070a;
+  --primary:#00ffff;
+  --card:rgba(255,255,255,0.03);
+}
+
+body{
+  margin:0;
+  font-family:Arial;
+  background:var(--bg);
+  color:white;
+  overflow-x:hidden;
+}
+
+/* 🌍 język */
+.lang{
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:22px;
+}
+.lang span{cursor:pointer;margin-left:10px}
+
+/* 🎨 MOTYW */
+.theme{
+  position:fixed;
+  left:20px;
+  bottom:20px;
+  background:#111;
+  border:1px solid var(--primary);
+  padding:10px;
+  border-radius:12px;
+}
+
+.theme button{
+  display:block;
+  margin:5px 0;
+  width:120px;
+  cursor:pointer;
+}
+
+/* 🌌 GALAXY */
+.galaxy{
+  --bg:#050014;
+  --primary:#a855f7;
+}
+
+.galaxy::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle, #ffffff22 1px, transparent 1px);
+  background-size:40px 40px;
+  animation:stars 20s linear infinite;
+  z-index:-1;
+}
+
+@keyframes stars{
+  from{transform:translateY(0)}
+  to{transform:translateY(-200px)}
+}
+
+/* 🔥 ORANGE */
+.orange{
+  --bg:#140500;
+  --primary:#ff7a00;
+}
+
+.orange::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at center, #ff7a0022, transparent);
+  animation:pulse 3s infinite;
+  z-index:-1;
+}
+
+@keyframes pulse{
+  0%,100%{opacity:0.3}
+  50%{opacity:0.7}
+}
+
+/* ☁ VOID */
+.void{
+  --bg:#ffffff;
+  --primary:#999;
+  color:black;
+}
+
+.void::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:linear-gradient(#fff,#eee);
+  z-index:-1;
+}
+
+header{
+  padding:80px;
+  text-align:center;
+  background:linear-gradient(90deg,var(--primary),black);
+}
+
+nav{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  background:#111;
+  padding:10px;
+}
+
+nav a{
+  color:var(--primary);
+  text-decoration:none;
+  border:1px solid var(--primary);
+  padding:8px;
+}
+
+section{
+  max-width:1000px;
+  margin:auto;
+  padding:60px;
+}
+
+.card{
+  background:var(--card);
+  padding:20px;
+  border-radius:12px;
+}
+
+.title3d{
+  color:var(--primary);
+  font-size:24px;
+}
+
+/* CHAT */
+.chat-toggle{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  padding:10px;
+}
+
+.chat{
+  position:fixed;
+  right:20px;
+  bottom:70px;
+  display:none;
+  background:#111;
+  padding:10px;
+}
+.option{cursor:pointer;margin:5px}
+</style>
+</head>
+
+<body>
+
+<div class="lang">
+  <span onclick="setLang('pl')">🇵🇱</span>
+  <span onclick="setLang('en')">🇬🇧</span>
+</div>
+
+<!-- 🎨 MOTYW -->
+<div class="theme">
+  <button onclick="setTheme('default')">Default</button>
+  <button onclick="setTheme('galaxy')">Galaxy</button>
+  <button onclick="setTheme('orange')">Orange</button>
+  <button onclick="setTheme('void')">Void</button>
+</div>
+
+<header>
+<h1>SlayMC</h1>
+</header>
+
+<nav>
+<a href="#info">Info</a>
+<a href="#roleplay">RP</a>
+<a href="#discord">Discord</a>
+</nav>
+
+<section id="info">
+<div class="card">
+<div class="title3d">Co to jest SlayMC?</div>
+<p id="infoText"></p>
+</div>
+</section>
+
+<section id="roleplay">
+<div class="card">
+<div class="title3d">Na czym polega SlayMC?</div>
+<p id="rpText"></p>
+</div>
+</section>
+
+<section id="discord">
+<div class="card">
+<div class="title3d">Discord</div>
+<p id="dcText"></p>
+</div>
+</section>
+
+<button class="chat-toggle" onclick="toggleChat()">💬</button>
+
+<div class="chat" id="chat">
+<div class="option" onclick="pick(1)">Info</div>
+<div class="option" onclick="pick(2)">Join</div>
+<div class="option" onclick="pick(3)">Exit</div>
+</div>
+
+<script>
+
+/* 🌍 język */
+const data={
+pl:{
+info:`SlayMC to serwer Minecraft inspirowany klimatem QSMP...`,
+rp:`SlayMC to serwer roleplay...`,
+dc:`Discord: <a href="https://discord.gg/YXstkYcQ" target="_blank">Dołącz</a>`
+},
+en:{
+info:`SlayMC is a Minecraft server inspired by QSMP...`,
+rp:`SlayMC is a roleplay server...`,
+dc:`Discord: <a href="https://discord.gg/YXstkYcQ" target="_blank">Join</a>`
+}
+};
+
+let lang="pl";
+
+function setLang(l){
+lang=l;
+document.getElementById("infoText").innerHTML=data[l].info;
+document.getElementById("rpText").innerHTML=data[l].rp;
+document.getElementById("dcText").innerHTML=data[l].dc;
+}
+
+/* 🎨 motyw */
+function setTheme(t){
+document.body.className=t;
+}
+
+/* 💬 chat */
+function toggleChat(){
+let c=document.getElementById("chat");
+c.style.display=c.style.display==="block"?"none":"block";
+}
+
+function pick(x){
+alert("Opcja: "+x);
+}
+
+/* start */
+setLang("pl");
+
+</script>
+
+</body>
+</html>
